@@ -174,7 +174,78 @@ void step(CPU& cpu) {
         cpu.pc += 1;
         break;
 
-    case Op::JMP:
+
+   case Op::MUL:
+       cpu.a = alu_mul(cpu.a, cpu.b, cpu.f);
+       cpu.pc += 1;
+       break;
+
+   case Op::PUSH_A:
+       if (!push(cpu.stack, cpu.a)) {
+           std::cout << "stack overflow\\n";
+           cpu.halted = true;
+       } else {
+           cpu.pc += 1;
+       }
+       break;
+
+   case Op::POP_A:
+       if (!pop(cpu.stack, cpu.a)) {
+           std::cout << "stack underflow\\n";
+           cpu.halted = true;
+       } else {
+           cpu.pc += 1;
+       }
+       break;
+
+   case Op::PUSH_B:
+       if (!push(cpu.stack, cpu.b)) {
+           std::cout << "stack overflow\\n";
+           cpu.halted = true;
+       } else {
+           cpu.pc += 1;
+       }
+       break;
+
+   case Op::POP_B:
+       if (!pop(cpu.stack, cpu.b)) {
+           std::cout << "stack underflow\\n";
+           cpu.halted = true;
+       } else {
+           cpu.pc += 1;
+       }
+       break;
+
+   case Op::CALL: {
+       std::uint16_t target = get16(*cpu.mem, cpu.pc + 1);
+       std::uint16_t ret = cpu.pc + 3;
+
+       if (cpu.stack.sp < STACK_LO + 1 ||
+           !push(cpu.stack, static_cast<Byte>(ret & 0xFF)) ||
+           !push(cpu.stack, static_cast<Byte>(ret >> 8))) {
+           std::cout << "stack overflow\\n";
+           cpu.halted = true;
+       } else {
+           cpu.pc = target;
+       }
+       break;
+   }
+
+   case Op::RET: {
+       Byte hi = 0;
+       Byte lo = 0;
+
+       if (cpu.stack.sp > STACK_HI - 2 ||
+           !pop(cpu.stack, hi) || !pop(cpu.stack, lo)) {
+           std::cout << "stack underflow\\n";
+           cpu.halted = true;
+       } else {
+           cpu.pc = (static_cast<std::uint16_t>(hi) << 8) | lo;
+       }
+       break;
+   }
+
+   case Op::JMP:
         cpu.pc = get16(*cpu.mem, cpu.pc + 1);
         break;
 
@@ -232,5 +303,6 @@ void dump_regs(const CPU& cpu) {
               << " Z=" << cpu.f.z
               << " N=" << cpu.f.n
               << " C=" << cpu.f.c
+             << " SP=" << cpu.stack.sp
               << '\n';
 }

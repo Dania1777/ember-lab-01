@@ -651,3 +651,24 @@ SUMMARY: AddressSanitizer: double-free
 Під час лабораторної роботи було замінено константи операцій на `enum class Op`, перевірено розмір і вирівнювання структур `Flags` та `CPU`, а також досліджено виділення і звільнення динамічної пам'яті.
 
 За допомогою AddressSanitizer було продемонстровано помилки `heap-use-after-free` та `double-free`.
+## Lab 07 — Stack, CALL and RET
+
+The stack occupies memory addresses 0xF00–0xFFF and grows downward.
+The stack pointer (SP) points to the next free byte and starts at 0xFFF.
+
+Supported instructions:
+- PUSH A / PUSH B — push a register value onto the stack.
+- POP A / POP B — restore a value from the stack.
+- CALL addr16 — save the return address and jump to a subroutine.
+- RET — restore the return address and continue execution.
+- MUL A,B — multiply A by B; store the low 8 bits in A.
+
+### Calling convention
+- Arguments are passed in register A.
+- Results are returned in register A.
+- Registers B and H are caller-saved. The caller must preserve them if needed after a call.
+- A subroutine must preserve any temporary values it needs across its own operations.
+- The stack pointer must be restored before returning from a subroutine.
+
+Stack overflow and underflow are detected and stop execution safely.
+The `stack` REPL command displays the stack pointer and stack contents.

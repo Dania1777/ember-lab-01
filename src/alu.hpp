@@ -10,3 +10,4 @@ Byte alu_xor(Byte a, Byte b, Flags& f);
 Byte alu_not(Byte a, Flags& f);
 Byte alu_shl(Byte a, Flags& f);
 Byte alu_shr(Byte a, Flags& f);
+Byte alu_mul(Byte a, Byte b, Flags& f);

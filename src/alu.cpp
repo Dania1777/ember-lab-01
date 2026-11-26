@@ -77,3 +77,12 @@ Byte alu_shr(Byte a, Flags& f) {
 
     return result;
 }
+Byte alu_mul(Byte a, Byte b, Flags& f) {
+    unsigned int product = static_cast<unsigned int>(a) * b;
+    Byte result = static_cast<Byte>(product);
+
+    update_zn(result, f);
+    f.c = product > 255;
+
+    return result;
+}

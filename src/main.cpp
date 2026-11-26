@@ -58,6 +58,7 @@ static void print_help() {
               << "  alu <op> <a> [b]  test an ALU operation\n"
               << "  step              execute one CPU instruction\n"
               << "  run               execute until HALT\n"
+              << "  stack             show stack contents\n"
               << "  help              this list\n"
               << "  quit              leave\n";
 }
@@ -66,6 +67,7 @@ static void print_help() {
 int main() {
     Memory mem;  // 4096 bytes, on the stack, zeroed by the {} in memory.hpp
     CPU cpu;
+    cpu.stack.mem = &mem;
 cpu.mem = &mem;
 
     std::cout << "ember 0.1 - 4096 bytes of memory you can see. Type `help`.\n";
@@ -190,7 +192,9 @@ cpu.mem = &mem;
                 }
             }
 
-                } else if (cmd == "regs") {
+                } else if (cmd == "stack") {
+            dump_stack(cpu.stack);
+        } else if (cmd == "regs") {
             dump_regs(cpu);
         } else if (cmd == "step") {
     step(cpu);
