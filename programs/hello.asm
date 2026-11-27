@@ -1,0 +1,13 @@
+; First assembly program
+
+LOADI_A 72
+OUT
+LOADI_A 101
+OUT
+LOADI_A 108
+OUT
+LOADI_A 108
+OUT
+LOADI_A 111
+OUT
+HALT

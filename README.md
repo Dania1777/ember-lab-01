@@ -672,3 +672,48 @@ Supported instructions:
 
 Stack overflow and underflow are detected and stop execution safely.
 The `stack` REPL command displays the stack pointer and stack contents.
+
+## Lab 08 — Give It a Language: Lexer, Tokens and Assembler
+
+### Overview
+This lab introduces a simple assembly language for the Ember virtual CPU.
+The assembler translates assembly source code into machine instructions stored in memory.
+
+### Lexer and tokens
+The lexer reads source code and creates a linked list of tokens.
+
+Supported token types:
+- Identifiers and instruction names.
+- Decimal, hexadecimal (0x) and binary (0b) numbers.
+- Commas, colons and square brackets.
+- Newline and end-of-file tokens.
+
+Semicolon (;) starts a comment. Syntax errors include line numbers.
+Each token stores its type, text, line number and a pointer to the next token.
+The destroy() function releases the allocated token list.
+
+### Assembler
+The assembler uses two passes:
+1. The first pass calculates instruction sizes and records label addresses.
+2. The second pass generates machine code and resolves label references.
+
+### Example programs
+- programs/hello.asm — prints Hello.
+- programs/search.asm — searches for a value in an array.
+- programs/fib.asm — prints the first ten Fibonacci numbers.
+
+### Running programs
+Build the project:
+
+    cmake --build build
+
+Run a program in the Ember REPL:
+
+    asm programs/hello.asm
+    asm programs/search.asm
+    asm programs/fib.asm
+
+### Tests
+The search program successfully finds the value 42.
+The Fibonacci program outputs:
+0 1 1 2 3 5 8 13 21 34

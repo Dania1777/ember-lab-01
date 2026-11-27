@@ -1,0 +1,48 @@
+; Search for value 42 in a small array
+
+LOADI A, 12
+STORE 2048, A
+LOADI A, 7
+STORE 2049, A
+LOADI A, 42
+STORE 2050, A
+LOADI A, 19
+STORE 2051, A
+LOADI A, 5
+STORE 2052, A
+
+LOADI B, 42
+LOADH H, 2048
+
+LOAD A, H
+CMP A, B
+JZ found
+INCH
+
+LOAD A, H
+CMP A, B
+JZ found
+INCH
+
+LOAD A, H
+CMP A, B
+JZ found
+INCH
+
+LOAD A, H
+CMP A, B
+JZ found
+INCH
+
+LOAD A, H
+CMP A, B
+JZ found
+
+LOADI A, 0
+OUTN
+HALT
+
+found:
+LOADI A, 1
+OUTN
+HALT

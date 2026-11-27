@@ -15,6 +15,8 @@
 #include "cpu.hpp"
 #include "alu.hpp"
 #include "screen.hpp"
+#include <fstream>
+#include "asm/assembler.hpp"
 
 // Turn a word into a number. Accepts decimal (65) and hex (0x41).
 // Returns false if the word is not a number at all.
@@ -59,8 +61,10 @@ static void print_help() {
               << "  step              execute one CPU instruction\n"
               << "  run               execute until HALT\n"
               << "  stack             show stack contents\n"
+              << "  asm <file>        assemble and run a program\n"
               << "  help              this list\n"
               << "  quit              leave\n";
+
 }
 
 
@@ -210,6 +214,43 @@ cpu.mem = &mem;
         std::cout << "\nexecution limit reached\n";
     } else {
         std::cout << '\n';
+    }
+    } else if (cmd == "asm") {
+    std::string filename;
+
+    if (!(words >> filename)) {
+        std::cout << "usage: asm <file>\n";
+    } else {
+        std::ifstream file(filename);
+
+        if (!file) {
+            std::cout << "cannot open file: " << filename << '\n';
+        } else {
+            std::ostringstream source;
+            source << file.rdbuf();
+
+            std::uint16_t entry = 0;
+            std::string error;
+
+            if (!assemble(source.str(), mem, entry, error)) {
+                std::cout << "assembly error: " << error << '\n';
+            } else {
+                cpu.pc = entry;
+                cpu.halted = false;
+
+                int count = 0;
+                while (!cpu.halted && count < 10000) {
+                    step(cpu);
+                    count++;
+                }
+
+                if (!cpu.halted) {
+                    std::cout << "\nexecution limit reached\n";
+                } else {
+                    std::cout << '\n';
+                }
+            }
+        }
     }
 } else if (cmd == "inc") {
 

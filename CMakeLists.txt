@@ -13,7 +13,10 @@ add_executable(ember
     src/alu.cpp
     src/cpu.cpp
     src/stack.cpp
+    src/asm/lexer.cpp
+    src/asm/assembler.cpp
 )
+
 
 target_compile_options(ember PRIVATE -Wall -Wextra -Werror)
 
